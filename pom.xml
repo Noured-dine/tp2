@@ -11,9 +11,13 @@
   <!-- FIXME change it to the project's website -->
   <url>http://www.example.com</url>
 
+<scm>
+    <connection>scm:git:file:///C:\Users\Nourddine el fatmi\OneDrive\Bureau\logiciel\TP2\tp2</connection>
+  </scm>
+
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>17</maven.compiler.release>
+    <maven.compiler.release>11</maven.compiler.release>
   </properties>
 
   <dependencyManagement>
@@ -42,6 +46,20 @@
     </dependency>
   </dependencies>
 
+<profiles>
+ <profile>
+ <id>sonar</id>
+ <activation>
+ <activeByDefault>true</activeByDefault>
+ </activation>
+ <properties>
+ <sonar.host.url>
+ http://localhost:9000
+ </sonar.host.url>
+ </properties>
+ </profile>
+</profiles>
+
 <reporting>
   <plugins>
     <plugin>
@@ -62,13 +80,45 @@
         <version>2.3</version>
       </plugin>
 
+<plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-changelog-plugin</artifactId>
+        <version>2.2</version>
+      </plugin>
+
   </plugins>
 </reporting>
+
 
   <build>
     <pluginManagement><!-- lock down plugins versions to avoid using Maven defaults (may be moved to parent pom) -->
       <plugins>
         <!-- clean lifecycle, see https://maven.apache.org/ref/current/maven-core/lifecycles.html#clean_Lifecycle -->
+
+<plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>0.8.2</version>
+
+        <executions>
+          <!-- Attache JaCoCo à la phase de test -->
+          <execution>
+            <goals>
+              <goal>prepare-agent</goal>
+            </goals>
+          </execution>
+
+          <!-- Génération du rapport à la fin des tests -->
+          <execution>
+            <id>report</id>
+            <phase>test</phase>
+            <goals>
+              <goal>report</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+        
         <plugin>
           <artifactId>maven-clean-plugin</artifactId>
           <version>3.4.0</version>
